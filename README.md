@@ -77,10 +77,6 @@ debug 版本包名 `com.cookieshax.coursehelper.debug`
 
 在 `local.properties` 中添加签名相关配置以支持 Release 构建：
 
-若使用github workflow，请将文件编码为 base64 格式后添加为 Repository secrets
-`RELEASE_STORE_FILE_BASE64`。
-此时不需要添加 `RELEASE_STORE_FILE_PATH`。
-
 ```properties
 # 为空则默认为 keystore/keystore.jks
 RELEASE_STORE_FILE_PATH=你的密钥库文件路径 (如: path/to/your/keystore.jks)
@@ -88,6 +84,10 @@ RELEASE_STORE_PASSWORD=你的密钥密码
 RELEASE_KEY_ALIAS=你的密钥别名
 RELEASE_KEY_ALIAS_PASSWORD=你的密钥别名密码
 ```
+
+若使用 github workflow，请将 `keystore` 文件编码为 base64 格式后在 `Repository secrets` 中添加
+`RELEASE_STORE_FILE_BASE64`。
+此时 **不需要** 添加 `RELEASE_STORE_FILE_PATH`。
 
 如果未提供上述签名配置，构建依然会以 Release 模式进行，但 Gradle 会自动回退使用 Debug 签名 对导出的
 APK 进行签名。
