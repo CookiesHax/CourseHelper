@@ -81,10 +81,6 @@ fun MainScreen(navController: NavHostController) {
     }
 
     LaunchedEffect(Unit) {
-        mainViewModel.syncAccounts()
-    }
-
-    LaunchedEffect(Unit) {
         var hasShownToast = false
         AccountRepository.expirationEvent.collect {
             if (!hasShownToast) {

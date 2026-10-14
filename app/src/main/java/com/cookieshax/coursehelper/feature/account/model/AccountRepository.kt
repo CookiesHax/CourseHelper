@@ -19,12 +19,14 @@ import com.cookieshax.coursehelper.core.network.ApiResult
 import com.cookieshax.coursehelper.core.network.CookieManager
 import com.cookieshax.coursehelper.core.utils.StringUtils
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -49,6 +51,19 @@ object AccountRepository {
     private val db: AppDatabase by lazy { AppDatabase.getDatabase() }
     private val accountDao by lazy { db.accountDao() }
     private val tagDao by lazy { db.tagDao() }
+
+    init {
+        applicationScope.launch(Dispatchers.IO) {
+            try {
+                val accounts = accountDao.getAllAccountsFlow().first()
+                if (accounts.isNotEmpty()) {
+                    syncAccounts()
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
+    }
 
     // 对外暴露状态流
     val accountList: StateFlow<List<Account>> by lazy {

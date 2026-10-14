@@ -10,7 +10,6 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
 
 class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel() {
@@ -36,11 +35,5 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
 
     fun clearSearchQuery() {
         savedStateHandle[KEY_SEARCH_QUERY] = ""
-    }
-
-    fun syncAccounts() {
-        viewModelScope.launch {
-            AccountRepository.syncAccounts()
-        }
     }
 }
